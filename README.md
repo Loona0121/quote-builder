@@ -2,7 +2,7 @@
 
 This is a simple web application that assists a salesperson in preparing price quotes. Users may select products and quantities, view the total, and save each quote under a customer's name. A 10% discount applies to any product that are ordered in 100 units or more.
 
-## Running it
+## Running the App
 No installation needed. Download the project and open `index.html` in your browser.
 
 To run the pricing tests, you need Node 18 or newer:
