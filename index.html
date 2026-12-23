@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote Builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Popup message and remove confirmation -->
+  <div id="message" role="status"></div>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Remove quote?</h2>
+      <p id="confirm-text"></p>
+      <button value="cancel" class="secondary" autofocus>Cancel</button>
+      <button value="remove">Remove</button>
+    </form>
+  </dialog>
+  <header>
+    <h1>Quote Builder</h1>
+    <p>Orders of 100 or more units of one product get 10% off that line.</p>
+  </header>
+  <!-- Quote being built -->
+  <main class="band">
+  <div class="wrap">
+  <div class="card">
+    <form id="add-form" class="row">
+      <label>Product <select id="product"></select></label>
+      <label>Quantity <input id="qty" type="number" min="1" step="1" value="1" required></label>
+      <button>Add</button>
+    </form>
+  </div>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Discount</th><th>Line total</th><th></th></tr></thead>
+        <tbody id="lines"></tbody>
+        <tfoot><tr><th colspan="4">Total</th><td id="total"></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <div class="row">
+      <label>Customer <input id="customer" required></label>
+      <button id="save">Save quote</button>
+    </div>
+  </div>
+  </div>
+  </main>
+  <section class="wrap">
+    <h2>Saved quotes</h2>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Items</th><th>Date saved</th><th>Total</th><th></th></tr></thead>
+        <tbody id="saved"></tbody>
+      </table>
+    </div>
+  </section>
+  <script src="pricing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

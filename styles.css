@@ -1,0 +1,242 @@
+/* General */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: #fdfaf2;
+  color: #2f66c4;
+}
+
+h1,
+h2,
+th {
+  font-weight: normal;
+}
+
+h1 {
+  margin: 0;
+  font-size: 96px;
+  line-height: 1;
+}
+
+h2 {
+  margin: 48px 0 24px;
+  font-size: 35px;
+  text-align: center;
+}
+
+header {
+  padding: 64px 16px;
+  text-align: center;
+}
+
+header p {
+  max-width: 384px;
+  margin: 24px auto 0;
+}
+
+/* Layout */
+
+.band {
+  padding: 48px 16px;
+  background: linear-gradient(#93b4d4, #c9d4d6);
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.card {
+  margin-bottom: 24px;
+  padding: 24px;
+  background-color: #fdfaf2;
+  box-shadow: 0 4px 14px rgba(30, 60, 100, 0.15);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 0 6px;
+}
+
+/* Form fields and buttons */
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+input,
+select {
+  padding: 8px;
+  font: inherit;
+  color: #2f66c4;
+  background-color: #ffffff;
+  border: 1px solid #2f66c4;
+}
+
+button {
+  padding: 9px 20px;
+  font: inherit;
+  color: #1e3a6e;
+  background-color: #f6c945;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.93);
+}
+
+button:disabled {
+  background-color: #e5e1d6;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #2f66c4;
+  outline-offset: 2px;
+}
+
+/* Tables */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table-wrap + .row {
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 6px;
+  text-align: left;
+  border-bottom: 1px solid #cfdcf0;
+}
+
+td button {
+  white-space: nowrap;
+}
+
+tfoot th,
+tfoot td {
+  font-weight: bold;
+  border-bottom: none;
+}
+
+/* Saved quotes */
+
+/* Lets the box widen when a customer name is long */
+section.wrap {
+  width: fit-content;
+  min-width: min(760px, 100%);
+  max-width: calc(100% - 32px);
+}
+
+#saved td {
+  white-space: nowrap;
+}
+
+#saved td:nth-child(1) {
+  min-width: 128px;
+  max-width: 384px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#saved td:nth-child(2) {
+  min-width: 192px;
+  white-space: normal;
+}
+
+/* Popup message */
+
+#message {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 10;
+  padding: 12px 24px;
+  color: #ffffff;
+  background-color: #1e3a6e;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+
+  /* Hidden above the screen until .show is added */
+  transform: translate(-50%, -200%);
+  visibility: hidden;
+  transition: transform 0.35s, visibility 0.35s;
+}
+
+#message.show {
+  transform: translate(-50%, 0);
+  visibility: visible;
+}
+
+/* For people who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+  #message {
+    transition: none;
+  }
+}
+
+/* Remove confirmation */
+
+dialog {
+  width: 90%;
+  max-width: 384px;
+  padding: 32px;
+  text-align: center;
+  color: #2f66c4;
+  background-color: #fdfaf2;
+  border: none;
+  box-shadow: 0 10px 30px rgba(30, 60, 100, 0.3);
+}
+
+dialog::backdrop {
+  background-color: rgba(30, 58, 110, 0.45);
+}
+
+dialog h2 {
+  margin: 0 0 12px;
+  font-size: 29px;
+}
+
+dialog p {
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+}
+
+dialog button {
+  margin: 0 6px;
+}
+
+button.secondary {
+  color: #2f66c4;
+  background-color: #ffffff;
+  border: 1px solid #2f66c4;
+}
+
+/* Small screens */
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 48px;
+  }
+}
